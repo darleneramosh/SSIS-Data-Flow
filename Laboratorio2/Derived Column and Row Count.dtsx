@@ -1,0 +1,1294 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/26/2025 6:47:08 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DARLENER"
+  DTS:CreatorName="DARLENER\kim16"
+  DTS:DTSID="{404B489B-486D-415A-A14F-F8388769CDE2}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="Derived Column and Row Count"
+  DTS:PackageType="5"
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{4D869AE3-2E54-4FDB-937C-1327B57C4F85}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.STREAMING]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E083BAF8-F082-4068-BC7F-B7FB2D4320C5}"
+      DTS:ObjectName="LocalHost.STREAMING">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=STREAMING;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{E083BAF8-F082-4068-BC7F-B7FB2D4320C5}LocalHost.STREAMING;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Ventas VideoJuegos CH13]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{911F0F72-AB36-42D2-9623-25A8EB5962CB}"
+      DTS:ObjectName="Ventas VideoJuegos CH13">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[User::Ruta]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\SSIS\Columna Derivada\Ventas+Video+Juegos+CH13.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4D78EF8D-C3BC-4C49-9A1C-BCB8A40A3390}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Cantidad">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DCE0F30B-8363-4D21-A3A3-4A5CB8DEC670}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="SUBSTRING( @[User::Ruta] , 46,4)"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="Cod_Archivo">
+      <DTS:VariableValue
+        DTS:DataType="8">CH13</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D3BD956C-7DD7-400F-90A9-E965DB7A8CC0}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="Ruta">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\SSIS\Columna Derivada\Ventas+Video+Juegos+CH13.xlsx</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga Bucle VideoJuegos"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{E2B16249-8663-45DA-99E8-92507529CECE}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Bucle VideoJuegos">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachFileEnumerator"
+        DTS:DTSID="{A8BF6389-B4BE-4473-87F1-0E8292BEA5DD}"
+        DTS:ObjectName="{A8BF6389-B4BE-4473-87F1-0E8292BEA5DD}">
+        <DTS:ObjectData>
+          <ForEachFileEnumeratorProperties>
+            <FEFEProperty
+              Folder="C:\SSIS\Columna Derivada" />
+            <FEFEProperty
+              FileSpec="*.xlsx" />
+            <FEFEProperty
+              FileNameRetrievalType="0" />
+            <FEFEProperty
+              Recurse="0" />
+          </ForEachFileEnumeratorProperties>
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Carga Bucle VideoJuegos\Actualizar Cantidad"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{EC2074D2-22E7-4C77-BC7F-BDDB56097897}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Actualizar Cantidad"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{E083BAF8-F082-4068-BC7F-B7FB2D4320C5}"
+              SQLTask:SqlStatementSource="UPDATE VideoJuegos&#xA;SET Cantidad_Registro = ?&#xA;WHERE Cod_Archivo = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::Cantidad"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::Cod_Archivo"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Tarea Flujo de datos"
+          DTS:DTSID="{FD8A4ADA-1F36-4521-876F-F9D3A18F472D}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Carga VideoJuegos"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos"
+                  componentClassID="Microsoft.ExcelSource"
+                  contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+                  description="Origen de Excel"
+                  name="Carga VideoJuegos"
+                  usesDispositions="true"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                      name="OpenRowset">'Ventas Video Juegos$'</property>
+                    <property
+                      dataType="System.String"
+                      description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="Comando SQL para ejecutar."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.String"
+                      description="Variable que contiene el comando SQL para ejecutar."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.String"
+                      description="La asignación de parámetros del comando SQL a variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Ventas VideoJuegos CH13]"
+                      connectionManagerRefId="Package.ConnectionManagers[Ventas VideoJuegos CH13]"
+                      description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel]"
+                      name="Salida de origen de Excel">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Nombres]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Nombres]"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Nombres]"
+                          name="Nombres"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Anio]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Anio]"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Anio]"
+                          name="Anio"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Edad]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Edad]"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Edad]"
+                          name="Edad"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Plataforma]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Plataforma]"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Plataforma]"
+                          name="Plataforma"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Juego]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Juego]"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Juego]"
+                          name="Juego"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Pais]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Pais]"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Pais]"
+                          name="Pais"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Nombres]"
+                          dataType="wstr"
+                          length="255"
+                          name="Nombres" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Anio]"
+                          dataType="wstr"
+                          length="255"
+                          name="Anio" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Edad]"
+                          dataType="wstr"
+                          length="255"
+                          name="Edad" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Plataforma]"
+                          dataType="wstr"
+                          length="255"
+                          name="Plataforma" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Juego]"
+                          dataType="wstr"
+                          length="255"
+                          name="Juego" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].ExternalColumns[Pais]"
+                          dataType="wstr"
+                          length="255"
+                          name="Pais" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel]"
+                      isErrorOut="true"
+                      name="Salida de error de origen de Excel">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Nombres]"
+                          dataType="wstr"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Nombres]"
+                          name="Nombres" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Anio]"
+                          dataType="wstr"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Anio]"
+                          name="Anio" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Edad]"
+                          dataType="wstr"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Edad]"
+                          name="Edad" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Plataforma]"
+                          dataType="wstr"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Plataforma]"
+                          name="Plataforma" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Juego]"
+                          dataType="wstr"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Juego]"
+                          name="Juego" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Pais]"
+                          dataType="wstr"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[Pais]"
+                          name="Pais" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Columna derivada;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+                  description="Crea nuevos valores de columna aplicando expresiones a las columnas de entrada de la transformación. Crea nuevas columnas o sobrescribe las columnas existentes. Por ejemplo, se concatenan los valores de las columnas 'nombre' y 'apellidos' para crear una columna 'nombre completo'."
+                  name="Columna derivada"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Inputs[Entrada de columna derivada]"
+                      description="Entrada en la transformación Columna derivada"
+                      name="Entrada de columna derivada">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Inputs[Entrada de columna derivada].Columns[Pais]"
+                          cachedDataType="wstr"
+                          cachedLength="255"
+                          cachedName="Pais"
+                          errorOrTruncationOperation="Cálculo"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Pais]"
+                          truncationRowDisposition="FailComponent"
+                          usageType="readWrite">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Expresión de columna derivada"
+                              name="Expression">#{Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Pais]} == "Spain" ? "España" : #{Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Pais]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Expresión descriptiva de columna derivada"
+                              expressionType="Notify"
+                              name="FriendlyExpression">Pais == "Spain" ? "España" : Pais</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de columna derivada]"
+                      description="Salida predeterminada de la transformación Columna derivada"
+                      exclusionGroup="1"
+                      name="Salida de columna derivada"
+                      synchronousInputId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Inputs[Entrada de columna derivada]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de columna derivada].Columns[Cod_Archivo]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Cálculo"
+                          errorRowDisposition="FailComponent"
+                          length="4"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de columna derivada].Columns[Cod_Archivo]"
+                          name="Cod_Archivo"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Expresión de columna derivada"
+                              name="Expression">@[User::Cod_Archivo]</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Expresión descriptiva de columna derivada"
+                              expressionType="Notify"
+                              name="FriendlyExpression">@[User::Cod_Archivo]</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de columna derivada].Columns[Cantidad]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Cálculo"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de columna derivada].Columns[Cantidad]"
+                          name="Cantidad"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Expresión de columna derivada"
+                              name="Expression">@[User::Cantidad]</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Expresión descriptiva de columna derivada"
+                              expressionType="Notify"
+                              name="FriendlyExpression">@[User::Cantidad]</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de error de columna derivada]"
+                      description="Salida de error de la transformación Columna derivada"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Salida de error de columna derivada"
+                      synchronousInputId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Inputs[Entrada de columna derivada]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de error de columna derivada].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de error de columna derivada].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de error de columna derivada].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de error de columna derivada].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Conversión de datos;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+                  description="Conversión de datos"
+                  name="Conversión de datos"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos]"
+                      name="Entrada de conversión de datos">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[Nombres]"
+                          cachedDataType="wstr"
+                          cachedLength="255"
+                          cachedName="Nombres"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Nombres]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[Anio]"
+                          cachedDataType="wstr"
+                          cachedLength="255"
+                          cachedName="Anio"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Anio]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[Edad]"
+                          cachedDataType="wstr"
+                          cachedLength="255"
+                          cachedName="Edad"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Edad]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[Plataforma]"
+                          cachedDataType="wstr"
+                          cachedLength="255"
+                          cachedName="Plataforma"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Plataforma]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[Juego]"
+                          cachedDataType="wstr"
+                          cachedLength="255"
+                          cachedName="Juego"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Juego]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[Pais]"
+                          cachedDataType="wstr"
+                          cachedLength="255"
+                          cachedName="Pais"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Pais]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[Cod_Archivo]"
+                          cachedDataType="wstr"
+                          cachedLength="4"
+                          cachedName="Cod_Archivo"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de columna derivada].Columns[Cod_Archivo]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos].Columns[Cantidad]"
+                          cachedDataType="i4"
+                          cachedName="Cantidad"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de columna derivada].Columns[Cantidad]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos]"
+                      exclusionGroup="1"
+                      name="Salida de conversión de datos"
+                      synchronousInputId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Nombres]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          length="100"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Nombres]"
+                          name="Copy of Nombres"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                              name="SourceInputColumnLineageID">#{Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Nombres]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Anio]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          length="4"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Anio]"
+                          name="Copy of Anio"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                              name="SourceInputColumnLineageID">#{Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Anio]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Edad]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          length="2"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Edad]"
+                          name="Copy of Edad"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                              name="SourceInputColumnLineageID">#{Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Edad]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Plataforma]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          length="50"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Plataforma]"
+                          name="Copy of Plataforma"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                              name="SourceInputColumnLineageID">#{Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Plataforma]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Juego]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          length="255"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Juego]"
+                          name="Copy of Juego"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                              name="SourceInputColumnLineageID">#{Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Juego]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Pais]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          length="50"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Pais]"
+                          name="Copy of Pais"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                              name="SourceInputColumnLineageID">#{Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel].Columns[Pais]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Cod_Archivo]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          length="4"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Cod_Archivo]"
+                          name="Copy of Cod_Archivo"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                              name="SourceInputColumnLineageID">#{Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de columna derivada].Columns[Cod_Archivo]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Cantidad]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversión"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Cantidad]"
+                          name="Copy of Cantidad"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Especifica la columna de entrada usada como origen de datos para la conversión."
+                              name="SourceInputColumnLineageID">#{Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de columna derivada].Columns[Cantidad]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indica si la columna usa las rutinas de análisis más rápidas independientes de la configuración regional."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de error de conversión de datos]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Salida de error de conversión de datos"
+                      synchronousInputId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de error de conversión de datos].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+                  description="Destino de OLE DB"
+                  name="Destino VideoJuegos"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                      name="OpenRowset">[dbo].[VideoJuegos]</property>
+                    <property
+                      dataType="System.String"
+                      description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="Comando SQL para ejecutar."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                      name="FastLoadOptions"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[LocalHost.STREAMING]"
+                      connectionManagerRefId="Package.ConnectionManagers[LocalHost.STREAMING]"
+                      description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB]"
+                      errorOrTruncationOperation="Insertar"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="Entrada de destino de OLE DB">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].Columns[Copy of Nombres]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="Copy of Nombres"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nombres]"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Nombres]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].Columns[Copy of Anio]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="4"
+                          cachedName="Copy of Anio"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Año]"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Anio]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].Columns[Copy of Edad]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="2"
+                          cachedName="Copy of Edad"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Edad]"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Edad]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].Columns[Copy of Plataforma]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="Copy of Plataforma"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Plataforma]"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Plataforma]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].Columns[Copy of Juego]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="Copy of Juego"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Juego]"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Juego]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].Columns[Copy of Pais]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="Copy of Pais"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Pais]"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Pais]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].Columns[Copy of Cod_Archivo]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="4"
+                          cachedName="Copy of Cod_Archivo"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cod_Archivo]"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos].Columns[Copy of Cod_Archivo]" />
+                        <inputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].Columns[Cantidad]"
+                          cachedDataType="i4"
+                          cachedName="Cantidad"
+                          externalMetadataColumnId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad_Registro]"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de columna derivada].Columns[Cantidad]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cod_Archivo]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          name="Cod_Archivo" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nombres]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="Nombres" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Año]"
+                          codePage="1252"
+                          dataType="str"
+                          length="4"
+                          name="Año" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Edad]"
+                          codePage="1252"
+                          dataType="str"
+                          length="2"
+                          name="Edad" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Plataforma]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="Plataforma" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Juego]"
+                          codePage="1252"
+                          dataType="text"
+                          name="Juego" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Pais]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="Pais" />
+                        <externalMetadataColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad_Registro]"
+                          dataType="i4"
+                          name="Cantidad_Registro" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Outputs[Salida de error de destino de OLE DB]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Salida de error de destino de OLE DB"
+                      synchronousInputId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Recuento de filas"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Recuento de filas;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+                  description="Cuenta las filas a medida que pasan por un flujo de datos. Por ejemplo, se usa el número de filas procesadas para determinar si deben o no realizarse operaciones de limpieza o actualizar el texto de un mensaje de correo electrónico para comunicar el estado de procesamiento."
+                  name="Recuento de filas">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Especifica la variable que contiene el recuento de filas."
+                      name="VariableName">User::Cantidad</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Recuento de filas.Inputs[Entrada de Recuento de filas 1]"
+                      hasSideEffects="true"
+                      name="Entrada de Recuento de filas 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Recuento de filas.Outputs[Salida de Recuento de filas 1]"
+                      name="Salida de Recuento de filas 1"
+                      synchronousInputId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Recuento de filas.Inputs[Entrada de Recuento de filas 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos.Paths[Salida de columna derivada]"
+                  endId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Inputs[Entrada de conversión de datos]"
+                  name="Salida de columna derivada"
+                  startId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Outputs[Salida de columna derivada]" />
+                <path
+                  refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos.Paths[Salida de conversión de datos]"
+                  endId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos.Inputs[Entrada de destino de OLE DB]"
+                  name="Salida de conversión de datos"
+                  startId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos.Outputs[Salida de conversión de datos]" />
+                <path
+                  refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos.Paths[Salida de origen de Excel]"
+                  endId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Recuento de filas.Inputs[Entrada de Recuento de filas 1]"
+                  name="Salida de origen de Excel"
+                  startId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos.Outputs[Salida de origen de Excel]" />
+                <path
+                  refId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos.Paths[Salida de Recuento de filas 1]"
+                  endId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada.Inputs[Entrada de columna derivada]"
+                  name="Salida de Recuento de filas 1"
+                  startId="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Recuento de filas.Outputs[Salida de Recuento de filas 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Carga Bucle VideoJuegos.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{BD731CF7-C735-4DCE-9AC4-33B623D8D8D2}"
+          DTS:From="Package\Carga Bucle VideoJuegos\Carga VideoJuegos"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Carga Bucle VideoJuegos\Actualizar Cantidad" />
+      </DTS:PrecedenceConstraints>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{19169F5B-16A5-480A-B85C-D2C0011CF2FE}"
+          DTS:ObjectName="{19169F5B-16A5-480A-B85C-D2C0011CF2FE}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::Ruta" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpiar VideoJuegos"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{D06F94DA-228D-4CE3-BAB1-79247056B9DA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpiar VideoJuegos"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E083BAF8-F082-4068-BC7F-B7FB2D4320C5}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE VideoJuegos" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{2B57DB87-9198-4D52-8ECA-52BADA5F389A}"
+      DTS:From="Package\Limpiar VideoJuegos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Carga Bucle VideoJuegos" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\Limpiar VideoJuegos"
+          TopLeft="259.166652506425,82.3333327607976" />
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\Carga Bucle VideoJuegos\Carga VideoJuegos"
+          TopLeft="62.966661521627,27.1666665159994" />
+        <EdgeLayout
+          Id="Package\Carga Bucle VideoJuegos.PrecedenceConstraints[Constraint 1]"
+          TopLeft="146.316661589924,68.7666665159994">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.1333327788779"
+              Start="0,0"
+              End="0,30.6333327788779">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.6333327788779" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\Carga Bucle VideoJuegos\Actualizar Cantidad"
+          TopLeft="60.4666616582212,106.899999294877" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="296,207.2"
+          Size="296,250.4"
+          Id="Package\Carga Bucle VideoJuegos"
+          TopLeft="197.499989209076,171.599998806715" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="347.933320857751,123.933332760798">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.6666660459174"
+              Start="0,0"
+              End="0,40.1666660459174">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.1666660459174" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga Bucle VideoJuegos\Carga VideoJuegos">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos"
+          TopLeft="187.499989755452,34.666666425599" />
+        <NodeLayout
+          Size="173.6,41.6"
+          Id="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Conversión de datos"
+          TopLeft="189.999989618858,244.399998300473" />
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos"
+          TopLeft="189.166656331056,320.666664436791" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Columna derivada"
+          TopLeft="189.166656331056,167.266665503515" />
+        <EdgeLayout
+          Id="Package\Carga Bucle VideoJuegos\Carga VideoJuegos.Paths[Salida de columna derivada]"
+          TopLeft="273.583322974957,208.866665503515">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.5333327969578"
+              Start="0,0"
+              End="0,28.0333327969578">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.0333327969578" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carga Bucle VideoJuegos\Carga VideoJuegos.Paths[Salida de conversión de datos]"
+          TopLeft="277.183322974957,285.999998300473">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.6666661363175"
+              Start="0,0"
+              End="0,27.1666661363175">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.1666661363175" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="158.4,41.6"
+          Id="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Recuento de filas"
+          TopLeft="407.499977735183,163.799998860955" />
+        <EdgeLayout
+          Id="Package\Carga Bucle VideoJuegos\Carga VideoJuegos.Paths[Salida de origen de Excel]"
+          TopLeft="272.299989755452,76.266666425599">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="214.399987979731,87.5333324353563"
+              Start="0,0"
+              End="214.399987979731,80.0333324353563">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.7666662176782" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,39.7666662176782"
+                    Point2="0,43.7666662176782"
+                    Point3="4,43.7666662176782" />
+                  <mssgle:LineSegment
+                    End="210.399987979731,43.7666662176782" />
+                  <mssgle:CubicBezierSegment
+                    Point1="210.399987979731,43.7666662176782"
+                    Point2="214.399987979731,43.7666662176782"
+                    Point3="214.399987979731,47.7666662176782" />
+                  <mssgle:LineSegment
+                    End="214.399987979731,80.0333324353563" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carga Bucle VideoJuegos\Carga VideoJuegos.Paths[Salida de Recuento de filas 1]"
+          TopLeft="407.499977735183,186.333332182235">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-55.9333214041266,0"
+              Start="0,0"
+              End="-48.4333214041266,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-48.4333214041266,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Carga VideoJuegos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Bucle VideoJuegos\Carga VideoJuegos\Destino VideoJuegos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
